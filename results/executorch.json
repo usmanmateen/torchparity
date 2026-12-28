@@ -3,14 +3,14 @@
  "label": "ExecuTorch",
  "mode": "to_edge(torch.export.export(...)).to_executorch(), default CPU kernels",
  "versions": {
-  "torch": "2.14.1+cpu",
-  "executorch": "1.5.1+cpu"
+  "torch": "2.16.0+cpu",
+  "executorch": "1.7.0+cpu"
  },
  "torchparity": "0.1.0",
  "platform": "Linux x86_64",
- "cpu": "AMD EPYC 7763 64-Core Processor",
- "python": "3.12.15",
- "date": "2026-10-14",
+ "cpu": "AMD EPYC 9V74 80-Core Processor",
+ "python": "3.12.16",
+ "date": "2026-12-28",
  "results": [
   {
    "op": "abs",
@@ -128,17 +128,9 @@
    "op": "div_scalar_floor",
    "dtype": "f32",
    "expr": "torch.div(x, 3, rounding_mode=\"floor\")",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "-0.0"
-     },
-     "eager": "-0.0",
-     "backend": "0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "div_scalar_trunc",
@@ -152,17 +144,9 @@
    "op": "floor_divide_scalar",
    "dtype": "f32",
    "expr": "x // 3",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "-0.0"
-     },
-     "eager": "-0.0",
-     "backend": "0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "fmod_scalar",
@@ -537,17 +521,10 @@
    "examples": [
     {
      "inputs": {
-      "x": "-0.0"
+      "x": "inf"
      },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "x": "-1e+10"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
+     "eager": "nan",
+     "backend": "inf"
     }
    ]
   },
@@ -771,34 +748,9 @@
    "op": "div_floor",
    "dtype": "f32",
    "expr": "torch.div(a, b, rounding_mode=\"floor\")",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-0.0",
-      "b": "-3.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-0.5",
-      "b": "-2.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-1.0",
-      "b": "-inf"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "div_trunc",
@@ -812,34 +764,9 @@
    "op": "floor_divide",
    "dtype": "f32",
    "expr": "torch.floor_divide(a, b)",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-0.0",
-      "b": "-3.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-0.5",
-      "b": "-2.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-1.0",
-      "b": "-inf"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "fmod",
@@ -1117,17 +1044,9 @@
    "op": "div_scalar_floor",
    "dtype": "f64",
    "expr": "torch.div(x, 3, rounding_mode=\"floor\")",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "-0.0"
-     },
-     "eager": "-0.0",
-     "backend": "0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "div_scalar_trunc",
@@ -1141,17 +1060,9 @@
    "op": "floor_divide_scalar",
    "dtype": "f64",
    "expr": "x // 3",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "-0.0"
-     },
-     "eager": "-0.0",
-     "backend": "0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "fmod_scalar",
@@ -1165,31 +1076,9 @@
    "op": "remainder_scalar",
    "dtype": "f64",
    "expr": "torch.remainder(x, -3)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "-3.7000000000000002"
-     },
-     "eager": "-0.70000000000000018",
-     "backend": "-0.69999998807907104"
-    },
-    {
-     "inputs": {
-      "x": "4.2000000000000002"
-     },
-     "eager": "-1.7999999999999998",
-     "backend": "-1.7999999523162842"
-    },
-    {
-     "inputs": {
-      "x": "0.69999999999999996"
-     },
-     "eager": "-2.2999999999999998",
-     "backend": "-2.2999999523162842"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "rsub_scalar",
@@ -1706,8 +1595,8 @@
    "op": "log_softmax",
    "dtype": "f64",
    "expr": "x.log_softmax(0)",
-   "status": "unsupported",
-   "detail": "run: RuntimeError: method->execute() failed with error 0x12",
+   "status": "ok",
+   "detail": "",
    "examples": []
   },
   {
@@ -1762,34 +1651,9 @@
    "op": "div_floor",
    "dtype": "f64",
    "expr": "torch.div(a, b, rounding_mode=\"floor\")",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "4.2000000000000002",
-      "b": "1.3999999999999999"
-     },
-     "eager": "3.0",
-     "backend": "2.9999999999999996"
-    },
-    {
-     "inputs": {
-      "a": "0.69999999999999996",
-      "b": "0.10000000000000001"
-     },
-     "eager": "6.0",
-     "backend": "6.0000000000000009"
-    },
-    {
-     "inputs": {
-      "a": "-4.2000000000000002",
-      "b": "1.3999999999999999"
-     },
-     "eager": "-4.0",
-     "backend": "-3.9999999999999996"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "div_trunc",
@@ -1803,34 +1667,9 @@
    "op": "floor_divide",
    "dtype": "f64",
    "expr": "torch.floor_divide(a, b)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "4.2000000000000002",
-      "b": "1.3999999999999999"
-     },
-     "eager": "3.0",
-     "backend": "2.9999999999999996"
-    },
-    {
-     "inputs": {
-      "a": "0.69999999999999996",
-      "b": "0.10000000000000001"
-     },
-     "eager": "6.0",
-     "backend": "6.0000000000000009"
-    },
-    {
-     "inputs": {
-      "a": "-4.2000000000000002",
-      "b": "1.3999999999999999"
-     },
-     "eager": "-4.0",
-     "backend": "-3.9999999999999996"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "fmod",
@@ -1844,34 +1683,9 @@
    "op": "remainder",
    "dtype": "f64",
    "expr": "torch.remainder(a, b)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-3.7000000000000002",
-      "b": "2.0"
-     },
-     "eager": "0.29999999999999982",
-     "backend": "0.29999995231628418"
-    },
-    {
-     "inputs": {
-      "a": "0.69999999999999996",
-      "b": "0.10000000000000001"
-     },
-     "eager": "0.099999999999999922",
-     "backend": "0.10000000149011612"
-    },
-    {
-     "inputs": {
-      "a": "-4.2000000000000002",
-      "b": "1.3999999999999999"
-     },
-     "eager": "1.3999999999999995",
-     "backend": "1.3999999761581421"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "pow",
@@ -2125,17 +1939,9 @@
    "op": "div_scalar_floor",
    "dtype": "f16",
    "expr": "torch.div(x, 3, rounding_mode=\"floor\")",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "-0.0"
-     },
-     "eager": "-0.0",
-     "backend": "0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "div_scalar_trunc",
@@ -2149,17 +1955,9 @@
    "op": "floor_divide_scalar",
    "dtype": "f16",
    "expr": "x // 3",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "-0.0"
-     },
-     "eager": "-0.0",
-     "backend": "0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "fmod_scalar",
@@ -2733,34 +2531,9 @@
    "op": "div_floor",
    "dtype": "f16",
    "expr": "torch.div(a, b, rounding_mode=\"floor\")",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-0.0",
-      "b": "-3.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-0.5",
-      "b": "-2.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-1.0",
-      "b": "-inf"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "div_trunc",
@@ -2774,34 +2547,9 @@
    "op": "floor_divide",
    "dtype": "f16",
    "expr": "torch.floor_divide(a, b)",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-0.0",
-      "b": "-3.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-0.5",
-      "b": "-2.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-1.0",
-      "b": "-inf"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "fmod",
@@ -3071,17 +2819,9 @@
    "op": "div_scalar_floor",
    "dtype": "bf16",
    "expr": "torch.div(x, 3, rounding_mode=\"floor\")",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "-0.0"
-     },
-     "eager": "-0.0",
-     "backend": "0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "div_scalar_trunc",
@@ -3095,17 +2835,9 @@
    "op": "floor_divide_scalar",
    "dtype": "bf16",
    "expr": "x // 3",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "-0.0"
-     },
-     "eager": "-0.0",
-     "backend": "0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "fmod_scalar",
@@ -3470,9 +3202,17 @@
    "op": "gelu",
    "dtype": "bf16",
    "expr": "F.gelu(x)",
-   "status": "ok",
-   "detail": "",
-   "examples": []
+   "status": "edge",
+   "detail": "values",
+   "examples": [
+    {
+     "inputs": {
+      "x": "inf"
+     },
+     "eager": "nan",
+     "backend": "inf"
+    }
+   ]
   },
   {
    "op": "gelu_tanh",
@@ -3694,34 +3434,9 @@
    "op": "div_floor",
    "dtype": "bf16",
    "expr": "torch.div(a, b, rounding_mode=\"floor\")",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-0.0",
-      "b": "-3.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-0.5",
-      "b": "-2.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-1.0",
-      "b": "-inf"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "div_trunc",
@@ -3760,34 +3475,9 @@
    "op": "floor_divide",
    "dtype": "bf16",
    "expr": "torch.floor_divide(a, b)",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-0.0",
-      "b": "-3.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-0.5",
-      "b": "-2.0"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    },
-    {
-     "inputs": {
-      "a": "-1.0",
-      "b": "-inf"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "fmod",
@@ -4073,31 +3763,9 @@
    "op": "remainder_scalar",
    "dtype": "i64",
    "expr": "torch.remainder(x, -3)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "1"
-     },
-     "eager": "-2",
-     "backend": "1"
-    },
-    {
-     "inputs": {
-      "x": "7"
-     },
-     "eager": "-2",
-     "backend": "1"
-    },
-    {
-     "inputs": {
-      "x": "100"
-     },
-     "eager": "-2",
-     "backend": "1"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "rsub_scalar",
@@ -4359,34 +4027,9 @@
    "op": "remainder",
    "dtype": "i64",
    "expr": "torch.remainder(a, b)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-1",
-      "b": "3"
-     },
-     "eager": "2",
-     "backend": "-1"
-    },
-    {
-     "inputs": {
-      "a": "-7",
-      "b": "3"
-     },
-     "eager": "2",
-     "backend": "-1"
-    },
-    {
-     "inputs": {
-      "a": "-100",
-      "b": "7"
-     },
-     "eager": "5",
-     "backend": "-2"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "pow",
@@ -4400,8 +4043,8 @@
    "op": "atan2",
    "dtype": "i64",
    "expr": "torch.atan2(a, b)",
-   "status": "unsupported",
-   "detail": "crashed (signal 11)",
+   "status": "ok",
+   "detail": "",
    "examples": []
   },
   {
@@ -4672,31 +4315,9 @@
    "op": "remainder_scalar",
    "dtype": "i32",
    "expr": "torch.remainder(x, -3)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "1"
-     },
-     "eager": "-2",
-     "backend": "1"
-    },
-    {
-     "inputs": {
-      "x": "7"
-     },
-     "eager": "-2",
-     "backend": "1"
-    },
-    {
-     "inputs": {
-      "x": "100"
-     },
-     "eager": "-2",
-     "backend": "1"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "rsub_scalar",
@@ -4958,34 +4579,9 @@
    "op": "remainder",
    "dtype": "i32",
    "expr": "torch.remainder(a, b)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-1",
-      "b": "3"
-     },
-     "eager": "2",
-     "backend": "-1"
-    },
-    {
-     "inputs": {
-      "a": "-7",
-      "b": "3"
-     },
-     "eager": "2",
-     "backend": "-1"
-    },
-    {
-     "inputs": {
-      "a": "-100",
-      "b": "7"
-     },
-     "eager": "5",
-     "backend": "-2"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "pow",
@@ -5288,31 +4884,9 @@
    "op": "remainder_scalar",
    "dtype": "i8",
    "expr": "torch.remainder(x, -3)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "x": "1"
-     },
-     "eager": "-2",
-     "backend": "1"
-    },
-    {
-     "inputs": {
-      "x": "7"
-     },
-     "eager": "-2",
-     "backend": "1"
-    },
-    {
-     "inputs": {
-      "x": "100"
-     },
-     "eager": "-2",
-     "backend": "1"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "rsub_scalar",
@@ -5574,34 +5148,9 @@
    "op": "remainder",
    "dtype": "i8",
    "expr": "torch.remainder(a, b)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-1",
-      "b": "3"
-     },
-     "eager": "2",
-     "backend": "-1"
-    },
-    {
-     "inputs": {
-      "a": "-7",
-      "b": "3"
-     },
-     "eager": "2",
-     "backend": "-1"
-    },
-    {
-     "inputs": {
-      "a": "-100",
-      "b": "7"
-     },
-     "eager": "5",
-     "backend": "-2"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "pow",
@@ -5800,7 +5349,7 @@
    "dtype": "u8",
    "expr": "torch.clamp(x, -2, 2)",
    "status": "unsupported",
-   "detail": "run: RuntimeError: method->execute() failed with error 0x12",
+   "detail": "run: RuntimeError: method->execute() failed with error 0x12: minimum value out of bounds; Check failed (check_bounds(ctx, min_opt.value(), min_type, out_type, \"minimum\")): ; KernelCall failed at instruc...",
    "examples": []
   },
   {
@@ -6384,26 +5933,9 @@
    "op": "floor_divide",
    "dtype": "f32+i64",
    "expr": "torch.floor_divide(a, b)",
-   "status": "edge",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-0.0",
-      "b": "3"
-     },
-     "eager": "-0.0",
-     "backend": "0.0"
-    },
-    {
-     "inputs": {
-      "a": "-1.5",
-      "b": "-3"
-     },
-     "eager": "0.0",
-     "backend": "-0.0"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "maximum",
@@ -6457,34 +5989,9 @@
    "op": "remainder",
    "dtype": "i8+u8",
    "expr": "torch.remainder(a, b)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-1",
-      "b": "3"
-     },
-     "eager": "2",
-     "backend": "-1"
-    },
-    {
-     "inputs": {
-      "a": "-7",
-      "b": "3"
-     },
-     "eager": "2",
-     "backend": "-1"
-    },
-    {
-     "inputs": {
-      "a": "-6",
-      "b": "253"
-     },
-     "eager": "247",
-     "backend": "-6"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "floor_divide",
@@ -6546,34 +6053,9 @@
    "op": "remainder",
    "dtype": "bool+i64",
    "expr": "torch.remainder(a, b)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "True",
-      "b": "-3"
-     },
-     "eager": "-2",
-     "backend": "1"
-    },
-    {
-     "inputs": {
-      "a": "True",
-      "b": "-2"
-     },
-     "eager": "-1",
-     "backend": "1"
-    },
-    {
-     "inputs": {
-      "a": "True",
-      "b": "-5"
-     },
-     "eager": "-4",
-     "backend": "1"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "floor_divide",
@@ -6635,34 +6117,9 @@
    "op": "remainder",
    "dtype": "i8+i64",
    "expr": "torch.remainder(a, b)",
-   "status": "wrong",
-   "detail": "values",
-   "examples": [
-    {
-     "inputs": {
-      "a": "-1",
-      "b": "3"
-     },
-     "eager": "2",
-     "backend": "-1"
-    },
-    {
-     "inputs": {
-      "a": "-7",
-      "b": "3"
-     },
-     "eager": "2",
-     "backend": "-1"
-    },
-    {
-     "inputs": {
-      "a": "-100",
-      "b": "7"
-     },
-     "eager": "5",
-     "backend": "-2"
-    }
-   ]
+   "status": "ok",
+   "detail": "",
+   "examples": []
   },
   {
    "op": "floor_divide",
