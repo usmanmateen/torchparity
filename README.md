@@ -39,12 +39,12 @@ so you can tell whether your model is affected before you ship it.
 <!-- summary:start -->
 | Backend | Version | ✅ same | ❌ wrong | ⚠️ edge only | 🚫 fails |
 |---|---|---|---|---|---|
-| ONNX Runtime | onnxruntime 1.31.0 | 511 | 13 | 47 | 60 |
-| OpenVINO | openvino 2026.4.1 | 366 | 28 | 104 | 25 |
-| Core ML | coremltools 9.0 | 252 | 19 | 25 | 71 |
+| ONNX Runtime | onnxruntime 1.32.0 | 504 | 14 | 53 | 60 |
+| OpenVINO | openvino 2026.5.1 | 0 | 0 | 0 | 523 |
+| Core ML | coremltools 9.0 | 0 | 0 | 0 | 369 |
 | Torch-TensorRT | torch-tensorrt 2.14.0+cu130 | 296 | 8 | 48 | 17 |
-| ExecuTorch | executorch 1.5.1+cpu | 658 | 14 | 32 | 35 |
-| torch.compile | torch 2.14.1+cpu | 716 | 3 | 20 | 0 |
+| ExecuTorch | executorch 1.7.0+cpu | 687 | 1 | 18 | 33 |
+| torch.compile | torch 2.16.0+cpu | 714 | 4 | 21 | 0 |
 <!-- summary:end -->
 
 Counts are cases: one operator on one dtype. See [RESULTS.md](RESULTS.md) for every operator,
